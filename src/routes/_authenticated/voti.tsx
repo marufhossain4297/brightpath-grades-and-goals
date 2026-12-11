@@ -30,6 +30,7 @@ function GradeForm({ init, onSubmit, label }: { init: Form; onSubmit: (f: Form) 
       if (!isValidGrade(parseNum(f.value))) return toast.error("Il voto deve essere tra 1 e 10");
       if (!(parseNum(f.weight) > 0)) return toast.error("Il peso deve essere maggiore di 0");
       if (await onSubmit(f)) setF({ ...init, value: "", notes: "" });
+      return;
     }}>
       <div className="sm:col-span-2"><Label>Materia</Label>
         <Select value={f.subject_id} onValueChange={set("subject_id")}><SelectTrigger><SelectValue placeholder="Materia" /></SelectTrigger>

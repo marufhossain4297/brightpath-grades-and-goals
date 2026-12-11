@@ -20,7 +20,7 @@ export function Panel({ title, children, className, right }: { title?: string; c
     </section>
   );
 }
-export function Stat({ label, value, hint, tone }: { label: string; value: ReactNode; hint?: ReactNode; tone?: "ok" | "warn" | "bad" | "caution" }) {
+export function Stat({ label, value, hint, tone }: { label: string; value: ReactNode; hint?: ReactNode; tone?: "ok" | "warn" | "bad" | "caution" | undefined }) {
   const t = tone === "ok" ? "text-success" : tone === "bad" ? "text-destructive" : tone === "caution" ? "text-caution" : tone === "warn" ? "text-warning" : "";
   return (
     <div className="rounded-2xl border bg-card p-4 shadow-soft animate-rise">

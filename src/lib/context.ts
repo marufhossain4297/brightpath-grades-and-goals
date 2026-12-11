@@ -1,5 +1,6 @@
 import { fmt, neededVote, absenceSummary, subjectStats, generalMean, riskOf, termOf } from "./calc";
-type Row = Record<string, any>;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Row = any;
 /** Plain-text snapshot of the student's real data, with exact calculations, for the AI. */
 export function buildContext(d: { settings: Row; subjects: Row[]; grades: Row[]; absences: Row[]; events: Row[] }, today: string) {
   const subs = d.subjects.map((s) => ({ id: s.id, name: s.name, weekly_hours: Number(s.weekly_hours), target: Number(s.target) }));

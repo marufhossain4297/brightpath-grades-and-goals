@@ -16,7 +16,7 @@ function Dashboard() {
   return (
     <>
       <PageHeader title="Dashboard" desc={`${data.settings.school} · ${data.settings.class_name} · ${data.settings.school_year}`}
-        actions={<Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90"><Link to="/assistente" search={{ analyze: true }}><Sparkles className="mr-1 h-4 w-4" />Analizza la mia situazione adesso</Link></Button>} />
+        actions={<Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90"><Link to="/assistente" search={{ analyze: true, rules: false }}><Sparkles className="mr-1 h-4 w-4" />Analizza la mia situazione adesso</Link></Button>} />
       {!data.subjects.length && <Panel className="mb-6"><p className="text-sm">Inizia importando le materie della tua classe dall'orario ufficiale. <Link to="/materie" className="font-semibold text-primary underline">Vai a Materie</Link></p></Panel>}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <Stat label="Media generale" value={fmt(d.general)} tone={d.general == null ? undefined : d.general >= 6 ? "ok" : "bad"} hint="Media delle medie ponderate" />

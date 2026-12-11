@@ -66,10 +66,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
   return (
     <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 lg:block">{side}</aside>
+      <aside className="print:hidden sticky top-0 hidden h-screen w-64 shrink-0 lg:block">{side}</aside>
       <Sheet open={open} onOpenChange={setOpen}><SheetContent side="left" className="w-64 border-none p-0"><SheetTitle className="sr-only">Menu</SheetTitle>{side}</SheetContent></Sheet>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center gap-2 border-b bg-background/85 px-4 py-2 backdrop-blur">
+        <header className="print:hidden sticky top-0 z-20 flex items-center gap-2 border-b bg-background/85 px-4 py-2 backdrop-blur">
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)} aria-label="Apri menu"><Menu className="h-5 w-5" /></Button>
           <div className="flex-1" />
           <Popover>

@@ -12,11 +12,19 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedAssenzeRouteImport } from './routes/_authenticated/assenze'
+import { Route as AuthenticatedAssistenteRouteImport } from './routes/_authenticated/assistente'
+import { Route as AuthenticatedCalendarioRouteImport } from './routes/_authenticated/calendario'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedImpostazioniRouteImport } from './routes/_authenticated/impostazioni'
 import { Route as AuthenticatedMaterieRouteImport } from './routes/_authenticated/materie'
 import { Route as AuthenticatedMedieRouteImport } from './routes/_authenticated/medie'
+import { Route as AuthenticatedPagellaRouteImport } from './routes/_authenticated/pagella'
+import { Route as AuthenticatedPianoRouteImport } from './routes/_authenticated/piano'
 import { Route as AuthenticatedRecuperoRouteImport } from './routes/_authenticated/recupero'
+import { Route as AuthenticatedRischioRouteImport } from './routes/_authenticated/rischio'
 import { Route as AuthenticatedSimulatoreRouteImport } from './routes/_authenticated/simulatore'
+import { Route as AuthenticatedStatisticheRouteImport } from './routes/_authenticated/statistiche'
 import { Route as AuthenticatedVotiRouteImport } from './routes/_authenticated/voti'
 import { Route as ApiAiRouteImport } from './routes/api/ai'
 
@@ -34,11 +42,32 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAssenzeRoute = AuthenticatedAssenzeRouteImport.update({
+  id: '/assenze',
+  path: '/assenze',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAssistenteRoute = AuthenticatedAssistenteRouteImport.update({
+  id: '/assistente',
+  path: '/assistente',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCalendarioRoute = AuthenticatedCalendarioRouteImport.update({
+  id: '/calendario',
+  path: '/calendario',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedImpostazioniRoute =
+  AuthenticatedImpostazioniRouteImport.update({
+    id: '/impostazioni',
+    path: '/impostazioni',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedMaterieRoute = AuthenticatedMaterieRouteImport.update({
   id: '/materie',
   path: '/materie',
@@ -49,9 +78,24 @@ const AuthenticatedMedieRoute = AuthenticatedMedieRouteImport.update({
   path: '/medie',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPagellaRoute = AuthenticatedPagellaRouteImport.update({
+  id: '/pagella',
+  path: '/pagella',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPianoRoute = AuthenticatedPianoRouteImport.update({
+  id: '/piano',
+  path: '/piano',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRecuperoRoute = AuthenticatedRecuperoRouteImport.update({
   id: '/recupero',
   path: '/recupero',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRischioRoute = AuthenticatedRischioRouteImport.update({
+  id: '/rischio',
+  path: '/rischio',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedSimulatoreRoute = AuthenticatedSimulatoreRouteImport.update({
@@ -59,6 +103,12 @@ const AuthenticatedSimulatoreRoute = AuthenticatedSimulatoreRouteImport.update({
   path: '/simulatore',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedStatisticheRoute =
+  AuthenticatedStatisticheRouteImport.update({
+    id: '/statistiche',
+    path: '/statistiche',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedVotiRoute = AuthenticatedVotiRouteImport.update({
   id: '/voti',
   path: '/voti',
@@ -73,22 +123,38 @@ const ApiAiRoute = ApiAiRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/assenze': typeof AuthenticatedAssenzeRoute
+  '/assistente': typeof AuthenticatedAssistenteRoute
+  '/calendario': typeof AuthenticatedCalendarioRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/impostazioni': typeof AuthenticatedImpostazioniRoute
   '/materie': typeof AuthenticatedMaterieRoute
   '/medie': typeof AuthenticatedMedieRoute
+  '/pagella': typeof AuthenticatedPagellaRoute
+  '/piano': typeof AuthenticatedPianoRoute
   '/recupero': typeof AuthenticatedRecuperoRoute
+  '/rischio': typeof AuthenticatedRischioRoute
   '/simulatore': typeof AuthenticatedSimulatoreRoute
+  '/statistiche': typeof AuthenticatedStatisticheRoute
   '/voti': typeof AuthenticatedVotiRoute
   '/api/ai': typeof ApiAiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/assenze': typeof AuthenticatedAssenzeRoute
+  '/assistente': typeof AuthenticatedAssistenteRoute
+  '/calendario': typeof AuthenticatedCalendarioRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/impostazioni': typeof AuthenticatedImpostazioniRoute
   '/materie': typeof AuthenticatedMaterieRoute
   '/medie': typeof AuthenticatedMedieRoute
+  '/pagella': typeof AuthenticatedPagellaRoute
+  '/piano': typeof AuthenticatedPianoRoute
   '/recupero': typeof AuthenticatedRecuperoRoute
+  '/rischio': typeof AuthenticatedRischioRoute
   '/simulatore': typeof AuthenticatedSimulatoreRoute
+  '/statistiche': typeof AuthenticatedStatisticheRoute
   '/voti': typeof AuthenticatedVotiRoute
   '/api/ai': typeof ApiAiRoute
 }
@@ -97,11 +163,19 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/_authenticated/assenze': typeof AuthenticatedAssenzeRoute
+  '/_authenticated/assistente': typeof AuthenticatedAssistenteRoute
+  '/_authenticated/calendario': typeof AuthenticatedCalendarioRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/impostazioni': typeof AuthenticatedImpostazioniRoute
   '/_authenticated/materie': typeof AuthenticatedMaterieRoute
   '/_authenticated/medie': typeof AuthenticatedMedieRoute
+  '/_authenticated/pagella': typeof AuthenticatedPagellaRoute
+  '/_authenticated/piano': typeof AuthenticatedPianoRoute
   '/_authenticated/recupero': typeof AuthenticatedRecuperoRoute
+  '/_authenticated/rischio': typeof AuthenticatedRischioRoute
   '/_authenticated/simulatore': typeof AuthenticatedSimulatoreRoute
+  '/_authenticated/statistiche': typeof AuthenticatedStatisticheRoute
   '/_authenticated/voti': typeof AuthenticatedVotiRoute
   '/api/ai': typeof ApiAiRoute
 }
@@ -110,22 +184,38 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/assenze'
+    | '/assistente'
+    | '/calendario'
     | '/dashboard'
+    | '/impostazioni'
     | '/materie'
     | '/medie'
+    | '/pagella'
+    | '/piano'
     | '/recupero'
+    | '/rischio'
     | '/simulatore'
+    | '/statistiche'
     | '/voti'
     | '/api/ai'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
+    | '/assenze'
+    | '/assistente'
+    | '/calendario'
     | '/dashboard'
+    | '/impostazioni'
     | '/materie'
     | '/medie'
+    | '/pagella'
+    | '/piano'
     | '/recupero'
+    | '/rischio'
     | '/simulatore'
+    | '/statistiche'
     | '/voti'
     | '/api/ai'
   id:
@@ -133,11 +223,19 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/_authenticated/assenze'
+    | '/_authenticated/assistente'
+    | '/_authenticated/calendario'
     | '/_authenticated/dashboard'
+    | '/_authenticated/impostazioni'
     | '/_authenticated/materie'
     | '/_authenticated/medie'
+    | '/_authenticated/pagella'
+    | '/_authenticated/piano'
     | '/_authenticated/recupero'
+    | '/_authenticated/rischio'
     | '/_authenticated/simulatore'
+    | '/_authenticated/statistiche'
     | '/_authenticated/voti'
     | '/api/ai'
   fileRoutesById: FileRoutesById
@@ -172,11 +270,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/assenze': {
+      id: '/_authenticated/assenze'
+      path: '/assenze'
+      fullPath: '/assenze'
+      preLoaderRoute: typeof AuthenticatedAssenzeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/assistente': {
+      id: '/_authenticated/assistente'
+      path: '/assistente'
+      fullPath: '/assistente'
+      preLoaderRoute: typeof AuthenticatedAssistenteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/calendario': {
+      id: '/_authenticated/calendario'
+      path: '/calendario'
+      fullPath: '/calendario'
+      preLoaderRoute: typeof AuthenticatedCalendarioRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/impostazioni': {
+      id: '/_authenticated/impostazioni'
+      path: '/impostazioni'
+      fullPath: '/impostazioni'
+      preLoaderRoute: typeof AuthenticatedImpostazioniRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/materie': {
@@ -193,6 +319,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMedieRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/pagella': {
+      id: '/_authenticated/pagella'
+      path: '/pagella'
+      fullPath: '/pagella'
+      preLoaderRoute: typeof AuthenticatedPagellaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/piano': {
+      id: '/_authenticated/piano'
+      path: '/piano'
+      fullPath: '/piano'
+      preLoaderRoute: typeof AuthenticatedPianoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/recupero': {
       id: '/_authenticated/recupero'
       path: '/recupero'
@@ -200,11 +340,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRecuperoRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/rischio': {
+      id: '/_authenticated/rischio'
+      path: '/rischio'
+      fullPath: '/rischio'
+      preLoaderRoute: typeof AuthenticatedRischioRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/simulatore': {
       id: '/_authenticated/simulatore'
       path: '/simulatore'
       fullPath: '/simulatore'
       preLoaderRoute: typeof AuthenticatedSimulatoreRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/statistiche': {
+      id: '/_authenticated/statistiche'
+      path: '/statistiche'
+      fullPath: '/statistiche'
+      preLoaderRoute: typeof AuthenticatedStatisticheRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/voti': {
@@ -225,20 +379,36 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAssenzeRoute: typeof AuthenticatedAssenzeRoute
+  AuthenticatedAssistenteRoute: typeof AuthenticatedAssistenteRoute
+  AuthenticatedCalendarioRoute: typeof AuthenticatedCalendarioRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedImpostazioniRoute: typeof AuthenticatedImpostazioniRoute
   AuthenticatedMaterieRoute: typeof AuthenticatedMaterieRoute
   AuthenticatedMedieRoute: typeof AuthenticatedMedieRoute
+  AuthenticatedPagellaRoute: typeof AuthenticatedPagellaRoute
+  AuthenticatedPianoRoute: typeof AuthenticatedPianoRoute
   AuthenticatedRecuperoRoute: typeof AuthenticatedRecuperoRoute
+  AuthenticatedRischioRoute: typeof AuthenticatedRischioRoute
   AuthenticatedSimulatoreRoute: typeof AuthenticatedSimulatoreRoute
+  AuthenticatedStatisticheRoute: typeof AuthenticatedStatisticheRoute
   AuthenticatedVotiRoute: typeof AuthenticatedVotiRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAssenzeRoute: AuthenticatedAssenzeRoute,
+  AuthenticatedAssistenteRoute: AuthenticatedAssistenteRoute,
+  AuthenticatedCalendarioRoute: AuthenticatedCalendarioRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedImpostazioniRoute: AuthenticatedImpostazioniRoute,
   AuthenticatedMaterieRoute: AuthenticatedMaterieRoute,
   AuthenticatedMedieRoute: AuthenticatedMedieRoute,
+  AuthenticatedPagellaRoute: AuthenticatedPagellaRoute,
+  AuthenticatedPianoRoute: AuthenticatedPianoRoute,
   AuthenticatedRecuperoRoute: AuthenticatedRecuperoRoute,
+  AuthenticatedRischioRoute: AuthenticatedRischioRoute,
   AuthenticatedSimulatoreRoute: AuthenticatedSimulatoreRoute,
+  AuthenticatedStatisticheRoute: AuthenticatedStatisticheRoute,
   AuthenticatedVotiRoute: AuthenticatedVotiRoute,
 }
 
