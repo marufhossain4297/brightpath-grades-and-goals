@@ -10,33 +10,143 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedMaterieRouteImport } from './routes/_authenticated/materie'
+import { Route as AuthenticatedMedieRouteImport } from './routes/_authenticated/medie'
+import { Route as AuthenticatedRecuperoRouteImport } from './routes/_authenticated/recupero'
+import { Route as AuthenticatedSimulatoreRouteImport } from './routes/_authenticated/simulatore'
+import { Route as AuthenticatedVotiRouteImport } from './routes/_authenticated/voti'
+import { Route as ApiAiRouteImport } from './routes/api/ai'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMaterieRoute = AuthenticatedMaterieRouteImport.update({
+  id: '/materie',
+  path: '/materie',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMedieRoute = AuthenticatedMedieRouteImport.update({
+  id: '/medie',
+  path: '/medie',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRecuperoRoute = AuthenticatedRecuperoRouteImport.update({
+  id: '/recupero',
+  path: '/recupero',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSimulatoreRoute = AuthenticatedSimulatoreRouteImport.update({
+  id: '/simulatore',
+  path: '/simulatore',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedVotiRoute = AuthenticatedVotiRouteImport.update({
+  id: '/voti',
+  path: '/voti',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiAiRoute = ApiAiRouteImport.update({
+  id: '/api/ai',
+  path: '/api/ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/materie': typeof AuthenticatedMaterieRoute
+  '/medie': typeof AuthenticatedMedieRoute
+  '/recupero': typeof AuthenticatedRecuperoRoute
+  '/simulatore': typeof AuthenticatedSimulatoreRoute
+  '/voti': typeof AuthenticatedVotiRoute
+  '/api/ai': typeof ApiAiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/materie': typeof AuthenticatedMaterieRoute
+  '/medie': typeof AuthenticatedMedieRoute
+  '/recupero': typeof AuthenticatedRecuperoRoute
+  '/simulatore': typeof AuthenticatedSimulatoreRoute
+  '/voti': typeof AuthenticatedVotiRoute
+  '/api/ai': typeof ApiAiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/materie': typeof AuthenticatedMaterieRoute
+  '/_authenticated/medie': typeof AuthenticatedMedieRoute
+  '/_authenticated/recupero': typeof AuthenticatedRecuperoRoute
+  '/_authenticated/simulatore': typeof AuthenticatedSimulatoreRoute
+  '/_authenticated/voti': typeof AuthenticatedVotiRoute
+  '/api/ai': typeof ApiAiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/dashboard'
+    | '/materie'
+    | '/medie'
+    | '/recupero'
+    | '/simulatore'
+    | '/voti'
+    | '/api/ai'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/dashboard'
+    | '/materie'
+    | '/medie'
+    | '/recupero'
+    | '/simulatore'
+    | '/voti'
+    | '/api/ai'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/materie'
+    | '/_authenticated/medie'
+    | '/_authenticated/recupero'
+    | '/_authenticated/simulatore'
+    | '/_authenticated/voti'
+    | '/api/ai'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ApiAiRoute: typeof ApiAiRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +158,98 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/materie': {
+      id: '/_authenticated/materie'
+      path: '/materie'
+      fullPath: '/materie'
+      preLoaderRoute: typeof AuthenticatedMaterieRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/medie': {
+      id: '/_authenticated/medie'
+      path: '/medie'
+      fullPath: '/medie'
+      preLoaderRoute: typeof AuthenticatedMedieRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/recupero': {
+      id: '/_authenticated/recupero'
+      path: '/recupero'
+      fullPath: '/recupero'
+      preLoaderRoute: typeof AuthenticatedRecuperoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/simulatore': {
+      id: '/_authenticated/simulatore'
+      path: '/simulatore'
+      fullPath: '/simulatore'
+      preLoaderRoute: typeof AuthenticatedSimulatoreRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/voti': {
+      id: '/_authenticated/voti'
+      path: '/voti'
+      fullPath: '/voti'
+      preLoaderRoute: typeof AuthenticatedVotiRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/ai': {
+      id: '/api/ai'
+      path: '/api/ai'
+      fullPath: '/api/ai'
+      preLoaderRoute: typeof ApiAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedMaterieRoute: typeof AuthenticatedMaterieRoute
+  AuthenticatedMedieRoute: typeof AuthenticatedMedieRoute
+  AuthenticatedRecuperoRoute: typeof AuthenticatedRecuperoRoute
+  AuthenticatedSimulatoreRoute: typeof AuthenticatedSimulatoreRoute
+  AuthenticatedVotiRoute: typeof AuthenticatedVotiRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedMaterieRoute: AuthenticatedMaterieRoute,
+  AuthenticatedMedieRoute: AuthenticatedMedieRoute,
+  AuthenticatedRecuperoRoute: AuthenticatedRecuperoRoute,
+  AuthenticatedSimulatoreRoute: AuthenticatedSimulatoreRoute,
+  AuthenticatedVotiRoute: AuthenticatedVotiRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ApiAiRoute: ApiAiRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
