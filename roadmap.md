@@ -1,8 +1,19 @@
 # MySchool Premium — roadmap
 
-- [x] Test login for the user (myschool2112@gmail.com / MySchool2112!)
-- [x] Import official 1GII timetable into the test account (32 h/week, 14 subjects)
-- [ ] Fill the test account with clearly-marked sample grades, absences and events
-- [ ] Re-check every page with that data (dashboard, medie, recupero, assenze, rischio, piano, statistiche, pagella)
-- [ ] Verify backup download + restore
-- [ ] Verify AI: "Analizza la mia situazione adesso", "Regole ufficiali" with sources, assistant chat
+## Redesign Blue Edition
+- [ ] Tokens (light + dark), fonts, motion
+- [ ] Shell: bottom nav mobile (Home, Voti, Agenda, Profilo + Menu), sidebar desktop, header
+- [ ] Dashboard nuova (hero media, statistiche, sezioni, pulsante AI)
+- [ ] Voti (card, ricerca, filtri, ordinamento, form in dialog)
+- [ ] Materie, Medie
+- [ ] Recupero, Simulatore
+- [ ] Assenze, Rischio
+- [ ] Piano di studio (settimanale, completamento)
+- [ ] Calendario, Statistiche
+- [ ] Pagella, Assistente AI, Impostazioni/Profilo
+- [ ] Landing + accesso
+- [ ] Verifica: mobile piccolo/grande, tablet, desktop, tema scuro, CRUD voti
+
+## Aperti da prima
+- [ ] Verificare ripristino backup
+- [ ] Chat assistente: bloccata da crediti esauriti (402) all'ultimo test
