@@ -21,6 +21,7 @@ import { Route as AuthenticatedMaterieRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedMedieRouteImport } from './routes/_authenticated/medie'
 import { Route as AuthenticatedPagellaRouteImport } from './routes/_authenticated/pagella'
 import { Route as AuthenticatedPianoRouteImport } from './routes/_authenticated/piano'
+import { Route as AuthenticatedProfiloRouteImport } from './routes/_authenticated/profilo'
 import { Route as AuthenticatedRecuperoRouteImport } from './routes/_authenticated/recupero'
 import { Route as AuthenticatedRischioRouteImport } from './routes/_authenticated/rischio'
 import { Route as AuthenticatedSimulatoreRouteImport } from './routes/_authenticated/simulatore'
@@ -88,6 +89,11 @@ const AuthenticatedPianoRoute = AuthenticatedPianoRouteImport.update({
   path: '/piano',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedProfiloRoute = AuthenticatedProfiloRouteImport.update({
+  id: '/profilo',
+  path: '/profilo',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRecuperoRoute = AuthenticatedRecuperoRouteImport.update({
   id: '/recupero',
   path: '/recupero',
@@ -132,6 +138,7 @@ export interface FileRoutesByFullPath {
   '/medie': typeof AuthenticatedMedieRoute
   '/pagella': typeof AuthenticatedPagellaRoute
   '/piano': typeof AuthenticatedPianoRoute
+  '/profilo': typeof AuthenticatedProfiloRoute
   '/recupero': typeof AuthenticatedRecuperoRoute
   '/rischio': typeof AuthenticatedRischioRoute
   '/simulatore': typeof AuthenticatedSimulatoreRoute
@@ -151,6 +158,7 @@ export interface FileRoutesByTo {
   '/medie': typeof AuthenticatedMedieRoute
   '/pagella': typeof AuthenticatedPagellaRoute
   '/piano': typeof AuthenticatedPianoRoute
+  '/profilo': typeof AuthenticatedProfiloRoute
   '/recupero': typeof AuthenticatedRecuperoRoute
   '/rischio': typeof AuthenticatedRischioRoute
   '/simulatore': typeof AuthenticatedSimulatoreRoute
@@ -172,6 +180,7 @@ export interface FileRoutesById {
   '/_authenticated/medie': typeof AuthenticatedMedieRoute
   '/_authenticated/pagella': typeof AuthenticatedPagellaRoute
   '/_authenticated/piano': typeof AuthenticatedPianoRoute
+  '/_authenticated/profilo': typeof AuthenticatedProfiloRoute
   '/_authenticated/recupero': typeof AuthenticatedRecuperoRoute
   '/_authenticated/rischio': typeof AuthenticatedRischioRoute
   '/_authenticated/simulatore': typeof AuthenticatedSimulatoreRoute
@@ -193,6 +202,7 @@ export interface FileRouteTypes {
     | '/medie'
     | '/pagella'
     | '/piano'
+    | '/profilo'
     | '/recupero'
     | '/rischio'
     | '/simulatore'
@@ -212,6 +222,7 @@ export interface FileRouteTypes {
     | '/medie'
     | '/pagella'
     | '/piano'
+    | '/profilo'
     | '/recupero'
     | '/rischio'
     | '/simulatore'
@@ -232,6 +243,7 @@ export interface FileRouteTypes {
     | '/_authenticated/medie'
     | '/_authenticated/pagella'
     | '/_authenticated/piano'
+    | '/_authenticated/profilo'
     | '/_authenticated/recupero'
     | '/_authenticated/rischio'
     | '/_authenticated/simulatore'
@@ -333,6 +345,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPianoRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/profilo': {
+      id: '/_authenticated/profilo'
+      path: '/profilo'
+      fullPath: '/profilo'
+      preLoaderRoute: typeof AuthenticatedProfiloRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/recupero': {
       id: '/_authenticated/recupero'
       path: '/recupero'
@@ -388,6 +407,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedMedieRoute: typeof AuthenticatedMedieRoute
   AuthenticatedPagellaRoute: typeof AuthenticatedPagellaRoute
   AuthenticatedPianoRoute: typeof AuthenticatedPianoRoute
+  AuthenticatedProfiloRoute: typeof AuthenticatedProfiloRoute
   AuthenticatedRecuperoRoute: typeof AuthenticatedRecuperoRoute
   AuthenticatedRischioRoute: typeof AuthenticatedRischioRoute
   AuthenticatedSimulatoreRoute: typeof AuthenticatedSimulatoreRoute
@@ -405,6 +425,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedMedieRoute: AuthenticatedMedieRoute,
   AuthenticatedPagellaRoute: AuthenticatedPagellaRoute,
   AuthenticatedPianoRoute: AuthenticatedPianoRoute,
+  AuthenticatedProfiloRoute: AuthenticatedProfiloRoute,
   AuthenticatedRecuperoRoute: AuthenticatedRecuperoRoute,
   AuthenticatedRischioRoute: AuthenticatedRischioRoute,
   AuthenticatedSimulatoreRoute: AuthenticatedSimulatoreRoute,
