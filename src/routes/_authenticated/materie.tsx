@@ -1,28 +1,52 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Download, Trash2 } from "lucide-react";
+import { BookOpen, Download, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { useSchool } from "@/lib/data";
 import { fetchOfficialTimetable } from "@/lib/timetable.functions";
 import { run } from "@/lib/mut";
-import { fmt } from "@/lib/calc";
-import { PageHeader, Panel, GradeBadge, Empty } from "@/components/app/ui";
+import { fmt, type SubjectStat } from "@/lib/calc";
+import { PageHeader, Panel, GradeBadge, Empty, Level, Trend, Meter, Chips, Field, gradeColor } from "@/components/app/ui";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-export const Route = createFileRoute("/_authenticated/materie")({ head: () => ({ meta: [{ title: "Materie — MySchool Premium" }] }), component: Materie });
+export const Route = createFileRoute("/_authenticated/materie")({ head: () => ({ meta: [{ title: "Materie — MySchool Premium" }, { name: "description", content: "Le materie della classe con media, andamento e obiettivo." }] }), component: Materie });
 
 type Slot = { day: string; hour: number; duration: number; subject: string; room: string };
+type F = { name: string; hours: string; target: string };
+const num = (s: string) => Number(s.replace(",", "."));
+
+function SubjectForm({ init, label, onSubmit }: { init: F; label: string; onSubmit: (f: F) => Promise<unknown> }) {
+  const [f, setF] = useState(init);
+  return (
+    <form className="grid gap-4" onSubmit={async (e) => {
+      e.preventDefault();
+      if (!f.name.trim()) { toast.error("Inserisci il nome della materia"); return; }
+      if (!(num(f.hours || "0") >= 0)) { toast.error("Ore settimanali non valide"); return; }
+      if (!(num(f.target) >= 1 && num(f.target) <= 10)) { toast.error("L'obiettivo deve essere tra 1 e 10"); return; }
+      await onSubmit(f);
+    }}>
+      <Field label="Nome"><Input aria-label="Nome materia" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Ore a settimana"><Input aria-label="Ore a settimana" inputMode="decimal" value={f.hours} onChange={(e) => setF({ ...f, hours: e.target.value })} /></Field>
+        <Field label="Obiettivo (1–10)"><Input aria-label="Obiettivo" inputMode="decimal" value={f.target} onChange={(e) => setF({ ...f, target: e.target.value })} /></Field>
+      </div>
+      <Button size="lg">{label}</Button>
+    </form>
+  );
+}
 
 function Materie() {
   const { data, derived, refresh } = useSchool();
   const fetchTT = useServerFn(fetchOfficialTimetable);
   const [busy, setBusy] = useState(false);
   const [slots, setSlots] = useState<Slot[] | null>(null);
-  const [name, setName] = useState(""); const [hours, setHours] = useState("");
+  const [day, setDay] = useState("");
+  const [add, setAdd] = useState(false);
+  const [edit, setEdit] = useState<SubjectStat | null>(null);
   if (!data || !derived) return null;
 
   const importOfficial = async () => {
@@ -30,7 +54,7 @@ function Materie() {
     try {
       const r = await fetchTT({ data: { className: data.settings.class_name } });
       if (!r.found) { toast.error(`Classe ${data.settings.class_name} non trovata nell'orario ufficiale. Inserisci le materie a mano.`); return; }
-      setSlots(r.slots);
+      setSlots(r.slots); setDay(r.slots[0]?.day ?? "");
       const existing = new Set(data.subjects.map((s) => s.name.toLowerCase()));
       const rows = r.subjects.filter((s) => !existing.has(s.name.toLowerCase())).map((s) => ({ user_id: data.user_id, name: s.name, weekly_hours: s.weekly_hours }));
       // Update hours of subjects already present, insert the new ones.
@@ -44,36 +68,64 @@ function Materie() {
   const hoursList = slots ? [...new Set(slots.map((s) => s.hour))].sort((a, b) => a - b) : [];
   return (
     <>
-      <PageHeader title="Materie" desc={`Totale ${fmt(derived.weeklyHours)} ore settimanali. Fonte orario: ${data.settings.timetable_url}`}
-        actions={<Button onClick={importOfficial} disabled={busy}><Download className="mr-1 h-4 w-4" />{busy ? "Lettura in corso…" : `Importa orario ufficiale ${data.settings.class_name}`}</Button>} />
-      <Panel title="Aggiungi materia manualmente">
-        <form className="flex flex-wrap items-end gap-3" onSubmit={async (e) => { e.preventDefault(); if (!name.trim()) return;
-          if (await run(() => supabase.from("subjects").insert({ user_id: data.user_id, name: name.trim(), weekly_hours: Number(hours.replace(",", ".")) || 0 }), "Materia aggiunta", refresh)) { setName(""); setHours(""); } }}>
-          <div className="min-w-56 flex-1"><Label>Nome</Label><Input value={name} onChange={(e) => setName(e.target.value)} /></div>
-          <div className="w-32"><Label>Ore/settimana</Label><Input inputMode="decimal" value={hours} onChange={(e) => setHours(e.target.value)} /></div>
-          <Button>Aggiungi</Button>
-        </form>
-      </Panel>
-      <Panel title="Le tue materie" className="mt-6">
-        {derived.stats.length ? <div className="overflow-x-auto"><table className="w-full text-sm">
-          <thead className="text-left text-xs uppercase text-muted-foreground"><tr><th className="py-2">Materia</th><th>Ore/sett.</th><th>Obiettivo</th><th>Voti</th><th>Media</th><th /></tr></thead>
-          <tbody>{derived.stats.map(({ subject: s, count, weighted }) => (
-            <tr key={s.id} className="border-t">
-              <td className="py-2"><Input defaultValue={s.name} className="h-8" onBlur={(e) => e.target.value.trim() && e.target.value !== s.name && run(() => supabase.from("subjects").update({ name: e.target.value.trim() }).eq("id", s.id), "Salvato", refresh)} /></td>
-              <td><Input defaultValue={String(s.weekly_hours)} className="h-8 w-20" inputMode="decimal" onBlur={(e) => { const v = Number(e.target.value.replace(",", ".")); if (v >= 0 && v !== s.weekly_hours) run(() => supabase.from("subjects").update({ weekly_hours: v }).eq("id", s.id), "Salvato", refresh); }} /></td>
-              <td><Input defaultValue={String(s.target)} className="h-8 w-20" inputMode="decimal" onBlur={(e) => { const v = Number(e.target.value.replace(",", ".")); if (v >= 1 && v <= 10 && v !== s.target) run(() => supabase.from("subjects").update({ target: v }).eq("id", s.id), "Obiettivo salvato", refresh); }} /></td>
-              <td>{count}</td><td><GradeBadge v={weighted} /></td>
-              <td className="text-right"><Button size="icon" variant="ghost" aria-label="Elimina" onClick={() => confirm(`Eliminare ${s.name} e tutti i suoi voti?`) && run(() => supabase.from("subjects").delete().eq("id", s.id), "Materia eliminata", refresh)}><Trash2 className="h-4 w-4" /></Button></td>
-            </tr>))}</tbody></table></div> : <Empty>Nessuna materia: importa l'orario ufficiale o aggiungile a mano.</Empty>}
-      </Panel>
-      {slots && <Panel title={`Orario settimanale ufficiale ${data.settings.class_name}`} className="mt-6">
-        <div className="overflow-x-auto"><table className="w-full text-xs">
-          <thead><tr><th className="p-1 text-left">Ora</th>{days.map((d) => <th key={d} className="p-1 text-left capitalize">{d}</th>)}</tr></thead>
-          <tbody>{hoursList.map((h) => <tr key={h} className="border-t"><td className="p-1 font-semibold">{h}:00</td>
-            {days.map((d) => { const s = slots.find((x) => x.day === d && x.hour <= h && h < x.hour + x.duration); return <td key={d} className="p-1">{s ? <span className="block rounded bg-secondary px-1.5 py-1">{s.subject}{s.room && <span className="block text-muted-foreground">{s.room}</span>}</span> : ""}</td>; })}</tr>)}</tbody>
+      <PageHeader title="Materie" desc={`${derived.subjects.length} materie · ${fmt(derived.weeklyHours)} ore settimanali.`}
+        actions={<>
+          <Button variant="outline" onClick={importOfficial} disabled={busy}><Download className="h-4 w-4" />{busy ? "Lettura in corso…" : `Orario ufficiale ${data.settings.class_name}`}</Button>
+          <Button onClick={() => setAdd(true)}><Plus className="h-4 w-4" />Aggiungi materia</Button>
+        </>} />
+
+      {derived.stats.length ? (
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+          {derived.stats.map((st) => {
+            const { subject: s, count, weighted, trend, status } = st;
+            return (
+              <li key={s.id} className="flex min-w-0 flex-col gap-3 rounded-3xl border border-border/70 bg-card p-4 shadow-soft animate-rise">
+                <div className="flex items-start gap-3">
+                  <div className="min-w-0 flex-1"><h2 className="break-words text-sm font-semibold leading-snug">{s.name}</h2><p className="mt-0.5 text-xs text-muted-foreground">{count} {count === 1 ? "voto" : "voti"} · {fmt(s.weekly_hours)} h/sett.</p></div>
+                  <GradeBadge v={weighted} size="lg" />
+                </div>
+                <div className="flex flex-wrap items-center gap-2">{status === "nd" ? <Level l="nd" label="Nessun voto" /> : <Level l={status} />}<span className="inline-flex items-center gap-1 text-xs text-muted-foreground">Andamento <Trend v={trend} /></span></div>
+                <div>
+                  <div className="mb-1.5 flex justify-between text-xs text-muted-foreground"><span>Obiettivo</span><span className="tabular"><b className="text-foreground">{fmt(weighted)}</b> / {fmt(s.target)}</span></div>
+                  <Meter value={weighted == null ? 0 : (weighted / s.target) * 100} color={weighted != null && weighted >= s.target ? "var(--color-success)" : gradeColor(weighted)} label={`Obiettivo ${s.name}`} />
+                  <p className="mt-1.5 text-xs text-muted-foreground">{weighted == null ? "In attesa del primo voto." : weighted >= s.target ? "Obiettivo raggiunto." : `Mancano ${fmt(s.target - weighted)} punti di media.`}</p>
+                </div>
+                <Button variant="ghost" size="sm" className="-mb-1 self-end" onClick={() => setEdit(st)}><Pencil className="h-3.5 w-3.5" />Modifica</Button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : <Empty icon={BookOpen}>Nessuna materia: importa l'orario ufficiale o aggiungile a mano.</Empty>}
+
+      {slots && <Panel title={`Orario settimanale ${data.settings.class_name}`} desc="Letto in tempo reale da calvino.edu.it/orario." className="mt-4 lg:mt-6">
+        <div className="lg:hidden">
+          <Chips options={days.map((d) => ({ v: d, l: d.charAt(0).toUpperCase() + d.slice(1) }))} value={day} onChange={setDay} />
+          <ul className="mt-3 space-y-2">{slots.filter((x) => x.day === day).sort((a, b) => a.hour - b.hour).map((x) => (
+            <li key={x.hour} className="flex items-center gap-3 rounded-2xl bg-secondary/60 p-3 text-sm"><span className="tabular w-12 shrink-0 font-display font-semibold">{x.hour}:00</span><span className="min-w-0 flex-1 break-words font-medium">{x.subject}</span>{x.room && <span className="shrink-0 text-xs text-muted-foreground">{x.room}</span>}</li>
+          ))}</ul>
+        </div>
+        <div className="hidden overflow-x-auto lg:block"><table className="w-full table-fixed text-xs">
+          <thead><tr><th className="w-14 p-1.5 text-left text-muted-foreground">Ora</th>{days.map((d) => <th key={d} className="p-1.5 text-left capitalize text-muted-foreground">{d}</th>)}</tr></thead>
+          <tbody>{hoursList.map((h) => <tr key={h} className="border-t"><td className="tabular p-1.5 font-semibold">{h}:00</td>
+            {days.map((d) => { const s = slots.find((x) => x.day === d && x.hour <= h && h < x.hour + x.duration); return <td key={d} className="p-1.5 align-top">{s ? <span className="block break-words rounded-xl bg-secondary px-2 py-1.5 font-medium text-secondary-foreground">{s.subject}{s.room && <span className="block font-normal text-muted-foreground">{s.room}</span>}</span> : ""}</td>; })}</tr>)}</tbody>
         </table></div>
-        <p className="mt-2 text-xs text-muted-foreground">Dati letti in tempo reale da calvino.edu.it/orario.</p>
       </Panel>}
+      <p className="mt-4 break-words px-1 text-xs text-muted-foreground">Fonte orario: {data.settings.timetable_url}</p>
+
+      <Dialog open={add} onOpenChange={setAdd}>
+        <DialogContent className="rounded-3xl sm:max-w-md"><DialogHeader><DialogTitle>Nuova materia</DialogTitle><DialogDescription>Aggiungi una materia a mano.</DialogDescription></DialogHeader>
+          <SubjectForm label="Aggiungi" init={{ name: "", hours: "", target: "6" }} onSubmit={async (f) => { if (await run(() => supabase.from("subjects").insert({ user_id: data.user_id, name: f.name.trim(), weekly_hours: num(f.hours || "0"), target: num(f.target) }), "Materia aggiunta", refresh)) setAdd(false); }} />
+        </DialogContent>
+      </Dialog>
+      <Dialog open={!!edit} onOpenChange={(o) => !o && setEdit(null)}>
+        <DialogContent className="rounded-3xl sm:max-w-md"><DialogHeader><DialogTitle>Modifica materia</DialogTitle><DialogDescription>Nome, ore settimanali e obiettivo.</DialogDescription></DialogHeader>
+          {edit && <>
+            <SubjectForm label="Salva" init={{ name: edit.subject.name, hours: String(edit.subject.weekly_hours).replace(".", ","), target: String(edit.subject.target).replace(".", ",") }}
+              onSubmit={async (f) => { if (await run(() => supabase.from("subjects").update({ name: f.name.trim(), weekly_hours: num(f.hours || "0"), target: num(f.target) }).eq("id", edit.subject.id), "Materia aggiornata", refresh)) setEdit(null); }} />
+            <Button variant="ghost" className="text-destructive-ink" onClick={async () => { if (confirm(`Eliminare ${edit.subject.name} e tutti i suoi voti?`) && await run(() => supabase.from("subjects").delete().eq("id", edit.subject.id), "Materia eliminata", refresh)) setEdit(null); }}><Trash2 className="h-4 w-4" />Elimina materia e voti</Button>
+          </>}
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
