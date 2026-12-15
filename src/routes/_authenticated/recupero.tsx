@@ -29,7 +29,7 @@ function Card({ s, gs, weight }: { s: SubjectStat; gs: G[]; weight: number }) {
   const n6 = targets[0]!.n;
   const simMean = meanWith(gs, [{ value: sim, weight }]);
   return (
-    <section className="min-w-0 rounded-3xl border border-border/70 bg-card p-4 shadow-soft animate-rise sm:p-6">
+    <section className="min-w-0 rounded-2xl border border-border bg-card p-4 shadow-soft animate-rise sm:p-6">
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1"><h2 className="break-words text-base font-semibold leading-snug sm:text-lg">{s.subject.name}</h2><p className="text-xs text-muted-foreground">Media attuale (ponderata) · {s.count} {s.count === 1 ? "voto" : "voti"}</p></div>
         <GradeBadge v={s.weighted} size="lg" />
@@ -70,7 +70,7 @@ function Recupero() {
   return (
     <>
       <PageHeader title="Recupero" desc="Calcolo esatto sui tuoi voti reali, con pesi e decimali." />
-      <div className="mb-4 flex flex-wrap items-end gap-4 rounded-3xl border border-border/70 bg-card p-4 shadow-soft">
+      <div className="mb-4 flex flex-wrap items-end gap-4 rounded-2xl border border-border bg-card p-4 shadow-soft">
         <Field label="Peso della prossima verifica" className="w-44"><Input aria-label="Peso della prossima verifica" inputMode="decimal" value={w} onChange={(e) => setW(e.target.value)} /></Field>
         <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium"><Switch checked={all} onCheckedChange={setAll} />Mostra tutte le materie</label>
       </div>

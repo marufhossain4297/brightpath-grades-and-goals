@@ -113,7 +113,7 @@ function Voti() {
       {list.length ? (
         <ul className="mt-2 grid gap-3 md:grid-cols-2">
           {list.map((g) => (
-            <li key={g.id} className="flex min-w-0 items-start gap-3 rounded-3xl border border-border/70 bg-card p-3 shadow-soft animate-rise sm:p-4">
+            <li key={g.id} className="flex min-w-0 items-start gap-3 rounded-2xl border border-border bg-card p-3 shadow-soft animate-rise sm:p-4">
               <GradeBadge size="lg" v={Number(g.value)} />
               <div className="min-w-0 flex-1">
                 <div className="break-words text-sm font-semibold leading-snug">{subjectName(data.subjects, g.subject_id)}</div>

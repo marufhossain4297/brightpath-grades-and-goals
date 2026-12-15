@@ -9,15 +9,15 @@ import { gradeLevel } from "@/lib/tone";
 export function PageHeader({ title, desc, actions }: { title: string; desc?: string; actions?: ReactNode }) {
   return (
     <div className="mb-5 flex flex-col gap-3 animate-rise sm:flex-row sm:items-end sm:justify-between lg:mb-7">
-      <div className="min-w-0"><h1 className="text-2xl font-semibold sm:text-3xl">{title}</h1>{desc && <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{desc}</p>}</div>
+      <div className="min-w-0"><h1 className="text-2xl font-bold tracking-tight sm:text-[1.75rem]">{title}</h1>{desc && <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{desc}</p>}</div>
       {actions && <div className="flex flex-wrap items-center gap-2 print:hidden">{actions}</div>}
     </div>
   );
 }
 export function Panel({ title, desc, children, className, right }: { title?: string; desc?: string; children: ReactNode; className?: string; right?: ReactNode }) {
   return (
-    <section className={cn("min-w-0 rounded-3xl border border-border/70 bg-card p-4 shadow-soft animate-rise sm:p-6", className)}>
-      {title && <div className="mb-4 flex items-start justify-between gap-3"><div className="min-w-0"><h2 className="text-base font-semibold sm:text-lg">{title}</h2>{desc && <p className="mt-0.5 text-xs text-muted-foreground">{desc}</p>}</div>{right && <div className="shrink-0">{right}</div>}</div>}
+    <section className={cn("min-w-0 rounded-2xl border border-border bg-card p-4 shadow-soft animate-rise sm:p-5", className)}>
+      {title && <div className="mb-4 flex items-start justify-between gap-3"><div className="min-w-0"><h2 className="text-base font-bold tracking-tight">{title}</h2>{desc && <p className="mt-0.5 text-xs text-muted-foreground">{desc}</p>}</div>{right && <div className="shrink-0">{right}</div>}</div>}
       {children}
     </section>
   );
@@ -27,12 +27,12 @@ const TONE_TEXT: Record<Tone, string> = { ok: "text-success-ink", bad: "text-des
 const TONE_ICON: Record<Tone, string> = { ok: "bg-success/12 text-success-ink", bad: "bg-destructive/12 text-destructive-ink", caution: "bg-caution/15 text-caution-ink", warn: "bg-caution/15 text-caution-ink" };
 export function Stat({ label, value, hint, tone, icon: Icon, className }: { label: string; value: ReactNode; hint?: ReactNode; tone?: Tone | undefined; icon?: LucideIcon | undefined; className?: string }) {
   return (
-    <div className={cn("min-w-0 rounded-3xl border border-border/70 bg-card p-4 shadow-soft animate-rise", className)}>
-      <div className="flex items-center justify-between gap-2">
-        <div className="text-xs font-medium text-muted-foreground">{label}</div>
-        {Icon && <span className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-xl", tone ? TONE_ICON[tone] : "bg-secondary text-secondary-foreground")}><Icon className="h-4 w-4" /></span>}
+    <div className={cn("lift min-w-0 rounded-2xl border border-border bg-card p-4 shadow-soft animate-rise", className)}>
+      <div className="flex items-start justify-between gap-2">
+        <div className="text-xs font-semibold text-muted-foreground">{label}</div>
+        {Icon && <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-xl", tone ? TONE_ICON[tone] : "bg-secondary text-secondary-foreground")}><Icon className="h-[18px] w-[18px]" /></span>}
       </div>
-      <div className={cn("tabular mt-1.5 font-display text-2xl font-semibold sm:text-3xl", tone && TONE_TEXT[tone])}>{value}</div>
+      <div className={cn("tabular mt-1 break-words text-2xl font-extrabold tracking-tight sm:text-[1.75rem]", tone && TONE_TEXT[tone])}>{value}</div>
       {hint && <div className="mt-1 text-xs text-muted-foreground">{hint}</div>}
     </div>
   );
@@ -41,7 +41,7 @@ const GRADE_TONE = { good: "bg-success/12 text-success-ink", near: "bg-caution/1
 export function gradeTone(v: number | null) { return v == null ? "" : GRADE_TONE[gradeLevel(v)]; }
 export function gradeColor(v: number | null) { return v == null ? "var(--color-muted-foreground)" : { good: "var(--color-success)", near: "var(--color-caution)", bad: "var(--color-destructive)" }[gradeLevel(v)]; }
 export function GradeBadge({ v, className, size = "md" }: { v: number | null; className?: string; size?: "md" | "lg" }) {
-  return <span className={cn("tabular inline-flex shrink-0 items-center justify-center font-display font-semibold", size === "lg" ? "h-14 w-14 rounded-2xl text-xl" : "min-w-12 rounded-xl px-2 py-1 text-base", gradeTone(v) || "bg-muted text-muted-foreground", className)}>{fmt(v)}</span>;
+  return <span className={cn("tabular inline-flex shrink-0 items-center justify-center font-extrabold", size === "lg" ? "h-14 w-14 rounded-2xl text-xl" : "min-w-12 rounded-xl px-2 py-1 text-base", gradeTone(v) || "bg-muted text-muted-foreground", className)}>{fmt(v)}</span>;
 }
 export const levelStyle: Record<string, string> = {
   green: "bg-success/12 text-success-ink", yellow: "bg-warning/25 text-foreground", orange: "bg-caution/15 text-caution-ink", red: "bg-destructive/12 text-destructive-ink", nd: "bg-muted text-muted-foreground",
@@ -71,7 +71,7 @@ export function Ring({ value, size = 120, stroke = 10, color = "var(--color-prim
 }
 export function Meter({ value, color = "var(--color-primary)", className, label }: { value: number | null; color?: string; className?: string; label?: string }) {
   const v = Math.max(0, Math.min(100, value ?? 0));
-  return <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v)} className={cn("h-2.5 w-full overflow-hidden rounded-full bg-muted", className)}><div className="h-full rounded-full transition-[width] duration-700 ease-out" style={{ width: `${v}%`, background: color }} /></div>;
+  return <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v)} className={cn("h-2.5 w-full overflow-hidden rounded-full bg-muted", className)}><div className="animate-grow h-full rounded-full transition-[width] duration-700 ease-out" style={{ width: `${v}%`, background: color }} /></div>;
 }
 export function Chips<T extends string>({ options, value, onChange, className }: { options: readonly { v: T; l: string }[]; value: T; onChange: (v: T) => void; className?: string }) {
   return (
@@ -91,6 +91,20 @@ export function NativeSelect({ className, ...p }: ComponentProps<"select">) {
 }
 export function Empty({ children, icon: Icon }: { children: ReactNode; icon?: LucideIcon }) {
   return <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed p-6 text-center text-sm text-muted-foreground">{Icon && <span className="grid h-10 w-10 place-items-center rounded-2xl bg-secondary text-secondary-foreground"><Icon className="h-5 w-5" /></span>}<div>{children}</div></div>;
+}
+const MONTH = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("it-IT", { month: "short" }).replace(".", "");
+export function DateTile({ iso, className }: { iso: string; className?: string }) {
+  return <span className={cn("grid h-12 w-12 shrink-0 place-content-center rounded-xl bg-secondary text-center leading-none text-secondary-foreground", className)}><span className="tabular text-base font-extrabold">{iso.slice(8)}</span><span className="mt-0.5 text-[10px] font-semibold uppercase">{MONTH(iso)}</span></span>;
+}
+export function IconTile({ icon: Icon, className }: { icon: LucideIcon; className?: string }) {
+  return <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-secondary text-secondary-foreground", className)}><Icon className="h-[18px] w-[18px]" /></span>;
+}
+const NOTICE = { info: "border-primary/20 bg-primary/8 text-foreground", warn: "border-caution/40 bg-caution/12 text-foreground", bad: "border-destructive/30 bg-destructive/10 text-foreground", ok: "border-success/30 bg-success/10 text-foreground" } as const;
+export function Notice({ tone = "info", icon: Icon, children, className }: { tone?: keyof typeof NOTICE; icon?: LucideIcon; children: ReactNode; className?: string }) {
+  return <div className={cn("flex items-start gap-3 rounded-2xl border p-3 text-sm leading-relaxed", NOTICE[tone], className)}>{Icon && <Icon className="mt-0.5 h-4 w-4 shrink-0" />}<div className="min-w-0">{children}</div></div>;
+}
+export function Row({ children, className }: { children: ReactNode; className?: string }) {
+  return <li className={cn("flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:bg-secondary/40", className)}>{children}</li>;
 }
 export function Markdown({ children }: { children: string }) { return <div className="text-sm leading-relaxed"><ReactMarkdown remarkPlugins={[remarkGfm]}>{children}</ReactMarkdown></div>; }
 export function fmtDate(iso: string, year = false) {

@@ -79,7 +79,7 @@ function Materie() {
           {derived.stats.map((st) => {
             const { subject: s, count, weighted, trend, status } = st;
             return (
-              <li key={s.id} className="flex min-w-0 flex-col gap-3 rounded-3xl border border-border/70 bg-card p-4 shadow-soft animate-rise">
+              <li key={s.id} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-soft animate-rise">
                 <div className="flex items-start gap-3">
                   <div className="min-w-0 flex-1"><h2 className="break-words text-sm font-semibold leading-snug">{s.name}</h2><p className="mt-0.5 text-xs text-muted-foreground">{count} {count === 1 ? "voto" : "voti"} · {fmt(s.weekly_hours)} h/sett.</p></div>
                   <GradeBadge v={weighted} size="lg" />

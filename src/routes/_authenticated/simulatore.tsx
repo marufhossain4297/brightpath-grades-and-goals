@@ -57,7 +57,7 @@ function Sim() {
           <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
             <div className="rounded-2xl bg-on-brand/10 p-3 text-center"><div className="text-xs opacity-75">Attuale</div><div className="tabular font-display text-4xl font-semibold">{fmt(d.general)}</div></div>
             <ArrowRight className="h-5 w-5 opacity-70" />
-            <div className="rounded-2xl bg-on-brand/15 p-3 text-center ring-1 ring-gold/60"><div className="text-xs opacity-75">Simulata</div><div className="tabular font-display text-4xl font-semibold">{fmt(genAfter)}</div></div>
+            <div className="rounded-2xl bg-on-brand/15 p-3 text-center ring-1 ring-on-brand/50"><div className="text-xs opacity-75">Simulata</div><div className="tabular font-display text-4xl font-semibold">{fmt(genAfter)}</div></div>
           </div>
           <p className="mt-4 text-sm opacity-85">{!hyp.length ? "Aggiungi dei voti ipotetici per vedere il confronto." : diff == null ? "Media non calcolabile." : <>Differenza: <b className="tabular">{diff >= 0 ? "+" : ""}{fmt(diff)}</b> · {hyp.length} {hyp.length === 1 ? "voto simulato" : "voti simulati"}, non salvati.</>}</p>
         </section>

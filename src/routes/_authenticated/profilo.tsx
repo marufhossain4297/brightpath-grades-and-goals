@@ -39,7 +39,7 @@ function Profilo() {
       <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
         <section className="rounded-3xl bg-hero p-5 text-on-brand shadow-lift animate-rise sm:p-6 lg:col-span-2">
           <div className="flex items-center gap-4">
-            <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-on-brand/15 font-display text-xl font-semibold ring-2 ring-gold/70">{initials || "?"}</span>
+            <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-on-brand/15 font-display text-xl font-semibold">{initials || "?"}</span>
             <div className="min-w-0"><div className="truncate font-display text-xl font-semibold">{name}</div><div className="truncate text-sm opacity-75">{email}</div></div>
           </div>
           <div className="mt-5 grid grid-cols-3 gap-2 text-center">

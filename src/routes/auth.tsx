@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
-import { GraduationCap } from "lucide-react";
+import { LogoMark, Wordmark } from "@/components/app/brand";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -35,14 +35,14 @@ function AuthPage() {
     } catch (err) { toast.error(err instanceof Error ? err.message : "Errore"); } finally { setBusy(false); }
   };
   return (
-    <div className="grid min-h-screen place-items-center bg-hero px-4">
-      <form onSubmit={submit} className="w-full max-w-sm animate-rise space-y-4 rounded-2xl bg-card p-7 text-card-foreground shadow-soft">
-        <div className="flex items-center gap-2 font-display text-xl"><GraduationCap className="h-6 w-6 text-primary" /> MySchool Premium</div>
-        <h1 className="text-2xl">{mode === "in" ? "Accedi" : "Crea il tuo account"}</h1>
+    <div className="grid min-h-dvh place-items-center bg-hero px-4 py-8">
+      <form onSubmit={submit} className="w-full max-w-sm animate-rise space-y-4 rounded-3xl bg-card p-6 text-card-foreground shadow-lift sm:p-7">
+        <div className="flex items-center gap-2.5"><LogoMark /><Wordmark /></div>
+        <div><h1 className="text-2xl font-extrabold tracking-tight">{mode === "in" ? "Bentornato" : "Crea il tuo account"}</h1><p className="mt-1 text-sm text-muted-foreground">{mode === "in" ? "Accedi per vedere voti, medie e assenze." : "Il tuo registro personale, privato e sempre con te."}</p></div>
         <div className="space-y-1"><Label htmlFor="em">Email</Label><Input id="em" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
         <div className="space-y-1"><Label htmlFor="pw">Password</Label><Input id="pw" type="password" required minLength={8} value={pw} onChange={(e) => setPw(e.target.value)} /></div>
         <Button className="w-full" disabled={busy}>{busy ? "Attendi…" : mode === "in" ? "Accedi" : "Registrati"}</Button>
-        <button type="button" className="w-full text-sm text-muted-foreground underline" onClick={() => setMode(mode === "in" ? "up" : "in")}>
+        <button type="button" className="min-h-10 w-full cursor-pointer text-sm font-medium text-muted-foreground underline-offset-4 hover:underline" onClick={() => setMode(mode === "in" ? "up" : "in")}>
           {mode === "in" ? "Non hai un account? Registrati" : "Hai già un account? Accedi"}
         </button>
       </form>

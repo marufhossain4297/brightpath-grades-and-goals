@@ -39,7 +39,7 @@ function Medie() {
       {d.stats.length ? (
         <ul className="grid gap-3 md:grid-cols-2 lg:gap-4">
           {d.stats.map((s) => (
-            <li key={s.subject.id} className="min-w-0 rounded-3xl border border-border/70 bg-card p-4 shadow-soft animate-rise">
+            <li key={s.subject.id} className="min-w-0 rounded-2xl border border-border bg-card p-4 shadow-soft animate-rise">
               <div className="flex items-start gap-3">
                 <div className="min-w-0 flex-1"><h3 className="break-words text-sm font-semibold leading-snug">{s.subject.name}</h3><p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground"><span>{s.count} {s.count === 1 ? "voto" : "voti"}</span><span className="inline-flex items-center gap-1">Andamento <Trend v={s.trend} /></span></p></div>
                 <div className="text-right"><GradeBadge v={s.weighted} /><div className="mt-1 text-[10px] uppercase tracking-wide text-muted-foreground">Ponderata</div></div>
