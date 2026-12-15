@@ -1,12 +1,12 @@
 # MySchool Premium — roadmap
 
 ## Redesign Blue Edition
-- [ ] Tokens (light + dark), fonts, motion
-- [ ] Shell: bottom nav mobile (Home, Voti, Agenda, Profilo + Menu), sidebar desktop, header
-- [ ] Dashboard nuova (hero media, statistiche, sezioni, pulsante AI)
-- [ ] Voti (card, ricerca, filtri, ordinamento, form in dialog)
-- [ ] Materie, Medie
-- [ ] Recupero, Simulatore
+- [x] Tokens (light + dark), fonts, motion
+- [x] Shell: bottom nav mobile (Home, Voti, Agenda, Profilo + Menu), sidebar desktop, header
+- [x] Dashboard nuova (hero media, statistiche, sezioni, pulsante AI)
+- [x] Voti (card, ricerca, filtri, ordinamento, form in dialog)
+- [x] Materie, Medie
+- [x] Recupero, Simulatore
 - [ ] Assenze, Rischio
 - [ ] Piano di studio (settimanale, completamento)
 - [ ] Calendario, Statistiche
