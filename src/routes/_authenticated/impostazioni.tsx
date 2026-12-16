@@ -1,14 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Download, Upload } from "lucide-react";
+import { ChevronRight, Download, Moon, Save, ShieldCheck, Sun, Upload, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useSchool } from "@/lib/data";
 import { run } from "@/lib/mut";
-import { PageHeader, Panel } from "@/components/app/ui";
+import { PageHeader, Panel, Field } from "@/components/app/ui";
+import { useTheme } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/_authenticated/impostazioni")({
   head: () => ({ meta: [{ title: "Impostazioni — MySchool Premium" }, { name: "description", content: "Dati della scuola, backup e ripristino." }] }),
@@ -19,6 +20,7 @@ type K = (typeof FIELDS)[number][0];
 function Impostazioni() {
   const { data, refresh } = useSchool();
   const [f, setF] = useState<Record<K, string> | null>(null);
+  const { dark, set } = useTheme();
   if (!data) return null;
   const v = f ?? (Object.fromEntries(FIELDS.map(([k]) => [k, String(data.settings[k] ?? "")])) as Record<K, string>);
   const backup = () => {
@@ -47,19 +49,31 @@ function Impostazioni() {
   };
   return (
     <>
-      <PageHeader title="Impostazioni" />
-      <Panel title="Dati scolastici">
-        <div className="grid gap-3 sm:grid-cols-2">{FIELDS.map(([k, l]) => <div key={k}><Label>{l}</Label><Input type={k === "q1_end" ? "date" : "text"} value={v[k]} onChange={(e) => setF({ ...v, [k]: e.target.value })} /></div>)}</div>
-        <Button className="mt-4" onClick={async () => { if (await run(() => supabase.from("settings").update(v).eq("user_id", data.user_id), "Impostazioni salvate", refresh)) setF(null); }}>Salva</Button>
-        <p className="mt-3 text-xs text-muted-foreground">Scala voti fissa 1–10 con decimali. Limite assenze modificabile nella pagina Assenze.</p>
-      </Panel>
-      <Panel title="Backup e privacy" className="mt-6">
-        <p className="mb-3 text-sm text-muted-foreground">I tuoi dati sono salvati nel tuo account e visibili solo a te. Scarica una copia quando vuoi.</p>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={backup}><Download className="mr-1 h-4 w-4" />Scarica backup</Button>
-          <Button variant="outline" asChild><label className="cursor-pointer"><Upload className="mr-1 h-4 w-4" />Ripristina backup<input type="file" accept="application/json" className="hidden" onChange={(e) => { const file = e.target.files?.[0]; if (file) void restore(file); e.target.value = ""; }} /></label></Button>
+      <PageHeader title="Impostazioni" desc="Preferenze, dati della scuola e copie di sicurezza." />
+      <div className="grid gap-4 lg:grid-cols-3 lg:items-start">
+        <Panel className="lg:col-span-2" title="Dati scolastici" desc="Usati in tutta l'app per calcoli e intestazioni.">
+          <div className="grid gap-3 sm:grid-cols-2">{FIELDS.map(([k, l]) => <Field key={k} label={l}><Input type={k === "q1_end" ? "date" : "text"} value={v[k]} onChange={(e) => setF({ ...v, [k]: e.target.value })} /></Field>)}</div>
+          <Button className="mt-4 w-full sm:w-auto" disabled={!f} onClick={async () => { if (await run(() => supabase.from("settings").update(v).eq("user_id", data.user_id), "Impostazioni salvate", refresh)) setF(null); }}><Save className="h-4 w-4" />Salva modifiche</Button>
+          <p className="mt-3 text-xs text-muted-foreground">Scala voti fissa da 1 a 10 con decimali. Il limite assenze si modifica nella pagina Assenze.</p>
+        </Panel>
+        <div className="space-y-4">
+          <Panel title="Aspetto" desc="Scegli il tema dell'app.">
+            <div className="grid grid-cols-2 gap-2">
+              {([[false, "Chiaro", Sun], [true, "Scuro", Moon]] as const).map(([dk, l, I]) => (
+                <button key={l} type="button" aria-pressed={dark === dk} onClick={() => set(dk)} className={cn("press flex min-h-16 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border text-sm font-semibold transition-colors", dark === dk ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground")}><I className="h-5 w-5" />{l}</button>
+              ))}
+            </div>
+          </Panel>
+          <Panel title="Backup e privacy" desc="I tuoi dati sono nel tuo account e visibili solo a te.">
+            <div className="grid gap-2">
+              <Button variant="outline" onClick={backup}><Download className="h-4 w-4" />Scarica backup</Button>
+              <Button variant="outline" asChild><label className="cursor-pointer"><Upload className="h-4 w-4" />Ripristina backup<input type="file" accept="application/json" className="hidden" onChange={(e) => { const file = e.target.files?.[0]; if (file) void restore(file); e.target.value = ""; }} /></label></Button>
+            </div>
+            <div className="mt-3 flex items-start gap-2 text-xs text-muted-foreground"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-success-ink" />Il ripristino aggiunge i dati del backup a quelli attuali, senza cancellare nulla.</div>
+          </Panel>
+          <Button asChild variant="ghost" className="w-full justify-between"><Link to="/profilo"><span className="inline-flex items-center gap-2"><UserRound className="h-4 w-4" />Profilo e account</span><ChevronRight className="h-4 w-4" /></Link></Button>
         </div>
-      </Panel>
+      </div>
     </>
   );
 }
